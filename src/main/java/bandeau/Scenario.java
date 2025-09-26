@@ -1,4 +1,5 @@
 package bandeau;
+
 import java.util.List;
 import java.util.LinkedList;
 
@@ -15,38 +16,54 @@ class ScenarioElement {
         repeats = r;
     }
 }
+
 /**
- * Un scenario mémorise une liste d'effets, et le nombre de repetitions pour chaque effet
+ * Un scenario mémorise une liste d'effets, et le nombre de repetitions pour
+ * chaque effet
  * Un scenario sait se jouer sur un bandeau.
  */
 public class Scenario {
 
     private final List<ScenarioElement> myElements = new LinkedList<>();
-
     /**
      * Ajouter un effect au scenario.
      *
-     * @param e l'effet à ajouter
+     * @param e       l'effet à ajouter
      * @param repeats le nombre de répétitions pour cet effet
      */
-    public void addEffect(Effect e, int repeats) {
-        myElements.add(new ScenarioElement(e, repeats));
+    public synchronized void addEffect(Effect e, int repeats) {
+        synchronized(myElements){
+            myElements.add(new ScenarioElement(e, repeats));
+
+        }
     }
-    //on peut declarer le thread en dehors de PlayOn 
-    //thread t = new thread (()->playOnInterval)
-        //t.start();
+
+    // on peut declarer le thread en dehors de PlayOn
+    // thread t = new thread (()->playOnInterval)
+    // t.start();
     /**
      * Jouer ce scenario sur un bandeau
      *
      * @param b le bandeau ou s'afficher.
      */
     public void playOn(Bandeau b) {
-        new Thread(() -> {
-        for (ScenarioElement element : myElements) {
-            for (int repeats = 0; repeats < element.repeats; repeats++) {
-                element.effect.playOn(b);
-            }
-        }
-    }).start();
+
+        new Thread(
+                () -> {
+                    synchronized(b){
+                        synchronized(myElements){
+                            for (ScenarioElement element : myElements) {
+                                for (int repeats = 0; repeats < element.repeats; repeats++) {
+                                    element.effect.playOn(b);
+                                }
+                        }
+                    }
+                        }
+                        
+                    
+                    
+                }).start();
     }
+    
 }
+
