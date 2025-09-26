@@ -17,25 +17,33 @@ public class ExempleDeScenario {
         }
 
         // On cree un scenario
-        Scenario s = new Scenario();
+        Scenario s1 = new Scenario();
+        Scenario s2 = new Scenario();
+
+
         // On lui ajoute des effets
-        s.addEffect(new RandomEffect(message, 700), 1);
-        s.addEffect(new TeleType("Je m'affiche caractère par caractère", 100), 1);
-        s.addEffect(new Blink("Je clignote 10x", 100), 10);
-        s.addEffect(new Zoom("Je zoome", 50), 1);
-        s.addEffect(new FontEnumerator(10), 1);
-        s.addEffect(new Rainbow("Comme c'est joli !", 30), 1);
-        s.addEffect(new Rotate("2 tours à droite", 180, 4000, true), 2);
+        s1.addEffect(new RandomEffect(message, 700), 1);
+        //s.addEffect(new TeleType("Je m'affiche caractère par caractère", 100), 1);
+        s1.addEffect(new Blink("Je clignote 10x", 100), 10);
+        //s.addEffect(new Zoom("Je zoome", 50), 1);
+        //s.addEffect(new FontEnumerator(10), 1);
+        //s.addEffect(new Rainbow("Comme c'est joli !", 30), 1);
+        //s.addEffect(new Rotate("2 tours à droite", 180, 4000, true), 2);
+
+        s2.addEffect(new Rainbow("Comme c'est joli !", 30), 1);
+        s2.addEffect(new Rotate("2 tours à droite", 180, 4000, true), 2);
         
         // On cree les bandeaux
         Bandeau b1 = new Bandeau();
-        //Bandeau b2 = new Bandeau();
+        Bandeau b2 = new Bandeau();
+        //Bandeau b3 = new Bandeau();
         //Bandeau b3 = new Bandeau();
         System.out.println("CTRL+C pour terminer le programme");
         // On doit jouer le scénario en même temps sur plusieurs bandeaux :
-        s.playOn(b1);
-        //s.playOn(b2);
-        
+        s1.playOn(b1);
+        s1.playOn(b2);
+        //s1.playOn(b3);
+        s2.playOn(b1);
         // On ne doit pas pouvoir changer un scénario quand il est en train de se jouer
 //        try {
 //            Thread.sleep(10000);

@@ -32,17 +32,21 @@ public class Scenario {
     public void addEffect(Effect e, int repeats) {
         myElements.add(new ScenarioElement(e, repeats));
     }
-
+    //on peut declarer le thread en dehors de PlayOn 
+    //thread t = new thread (()->playOnInterval)
+        //t.start();
     /**
      * Jouer ce scenario sur un bandeau
      *
      * @param b le bandeau ou s'afficher.
      */
     public void playOn(Bandeau b) {
+        new Thread(() -> {
         for (ScenarioElement element : myElements) {
             for (int repeats = 0; repeats < element.repeats; repeats++) {
                 element.effect.playOn(b);
             }
         }
+    }).start();
     }
 }
